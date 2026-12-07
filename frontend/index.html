@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TIMELOCK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4C1D3D;--mut:#713653;--peach:#F6DBC0;--cream:#FFF2E5;--gold:#D6A77A;--wine:#321328}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--cream);min-height:100vh;background:radial-gradient(ellipse at 50% -10%,var(--mut),var(--bg) 45%,var(--wine));background-attachment:fixed;line-height:1.6}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+nav,main{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 5vw;border-bottom:1px solid #d6a77a30;backdrop-filter:blur(8px)}
+.logo{font:600 1.35rem 'Playfair Display',serif;letter-spacing:.28em;color:var(--peach);cursor:pointer}.logo i{color:var(--gold);font-style:normal}
+nav div a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-left:26px;cursor:pointer;color:#fff2e5b0;transition:.3s;padding-bottom:4px;border-bottom:1px solid transparent}
+nav div a:hover,nav div a.on{color:var(--gold);border-color:var(--gold)}
+main{max-width:1080px;margin:0 auto;padding:48px 5vw 90px}
+.view{animation:in .7s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+h1{font:600 clamp(2.6rem,7vw,4.8rem)/1.08 'Playfair Display',serif;color:var(--peach);letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--gold);font-weight:500}
+h2{font:600 2rem 'Playfair Display',serif;color:var(--peach);margin-bottom:8px}
+h3{font:600 1.3rem 'Playfair Display',serif}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.quote{font:italic 400 1.5rem 'Cormorant Garamond',serif;color:var(--cream);opacity:.9}
+.lead{max-width:520px;opacity:.78;margin:18px 0 32px}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.btn{font:600 .78rem Manrope;letter-spacing:.18em;text-transform:uppercase;padding:16px 34px;border-radius:40px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold),#e8c3a0);color:var(--wine);cursor:pointer;transition:.3s;box-shadow:0 8px 28px #0004}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0006}.btn.ghost{background:none;color:var(--gold)}.btn.ghost:hover{background:#d6a77a1c}
+.card{background:var(--peach);color:var(--wine);border-radius:20px;padding:24px;box-shadow:0 14px 40px #0004;transition:.35s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:26px}
+.cap{cursor:pointer;position:relative;overflow:hidden}.cap:hover{transform:translateY(-6px) rotate(-.4deg)}
+.cap.locked{background:linear-gradient(160deg,#d6bba4,#c9a78e)}.cap.unlocked{border:2px solid var(--gold)}
+.tag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.cap h3{margin:8px 0 10px}.meta{font-size:.82rem;opacity:.75}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed #71365355;font-size:.85rem}
+.badge:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--mut)}
+.unlocked .badge:before{background:#3c8d5a;box-shadow:0 0 8px #3c8d5a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+.stat{text-align:center}.stat b{display:block;font:600 3rem 'Playfair Display',serif;color:var(--bg)}.stat span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.next{background:linear-gradient(135deg,#713653,#4C1D3D);color:var(--cream);border:1px solid var(--gold);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.next .days{font:600 4.2rem 'Playfair Display',serif;color:var(--gold);line-height:1}
+.line{border-left:1px solid var(--gold);margin:20px 0 0 8px;padding-left:26px}.line div{position:relative;margin-bottom:22px}
+.line div:before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.line small{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem}
+.sec{margin-top:54px}
+label{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px}
+input,textarea,select{width:100%;font:inherit;background:#fff2e510;color:var(--cream);border:1px solid #d6a77a55;border-radius:12px;padding:14px 16px;outline:none;transition:.3s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);background:#fff2e51a}
+select option{color:var(--wine)}input[type=date]{color-scheme:dark}
+.paper{background:var(--cream);border-radius:6px;padding:34px 38px;box-shadow:0 20px 50px #0005;margin-top:10px;background-image:repeating-linear-gradient(transparent 0 35px,#d6a77a45 35px 36px)}
+.paper textarea{background:none;border:none;color:var(--wine);font:italic 500 1.4rem/36px 'Cormorant Garamond',serif;min-height:290px;resize:vertical;padding:0}
+.paper input{background:none;border:none;border-bottom:1px solid var(--gold);border-radius:0;color:var(--wine);font:600 1.5rem 'Playfair Display',serif;padding:4px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.chip{padding:9px 18px;border:1px solid #d6a77a66;border-radius:30px;font-size:.78rem;cursor:pointer;transition:.3s}.chip.on,.chip:hover{background:var(--gold);color:var(--wine)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:640px){.row,.stats{grid-template-columns:1fr}nav div a{margin-left:12px}}
+.msg{color:#ffb9a8;margin-top:14px;min-height:22px}
+.overlay{position:fixed;inset:0;z-index:9;background:#321328f2;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}.overlay.show{display:flex;animation:in .5s}
+.wax{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8405f,#6b1f3c 70%);box-shadow:0 0 0 8px #6b1f3c80,0 10px 40px #000a;display:flex;align-items:center;justify-content:center;font:600 2.4rem 'Playfair Display';color:#f6dbc0aa;animation:stamp .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:scale(2.6) rotate(-25deg);opacity:0}}
+.env{position:relative;width:300px;height:200px;margin:40px 0 34px;background:#e9c9a8;border-radius:6px;box-shadow:0 24px 60px #0006;animation:float 4s ease-in-out infinite}
+.env:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.5%,#d6a77a 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49.5%,#d6a77a 50%) right/50% 100% no-repeat;border-radius:6px}
+.flap{position:absolute;top:0;left:0;right:0;height:105px;background:#d6a77a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s,z-index 0s .5s;z-index:3}
+.env:before{content:"";position:absolute;left:50%;top:78px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8405f,#6b1f3c);z-index:4;transition:.5s}
+.env.open{animation:none}.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open:before{opacity:0;transform:scale(.3)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.letter{background:var(--cream);color:var(--wine);max-width:640px;margin-top:30px;padding:52px 56px;border-radius:4px;box-shadow:0 24px 70px #0006;text-align:left;animation:rise 1.2s cubic-bezier(.2,.7,.2,1);background-image:radial-gradient(#d6a77a18,transparent 70%)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}}
+.letter .to{font:italic 500 1rem 'Cormorant Garamond',serif;color:var(--mut)}
+.letter p{font:400 1.45rem/1.85 'Cormorant Garamond',serif;white-space:pre-wrap;margin:22px 0}.letter p:first-letter{font:600 3.4rem/.8 'Playfair Display';float:left;padding:6px 10px 0 0;color:var(--bg)}
+.letter .sig{display:flex;justify-content:space-between;border-top:1px solid var(--gold);padding-top:16px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.search{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:26px}.search input{max-width:300px}
+.back{cursor:pointer;color:var(--gold);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;display:inline-block;margin-bottom:26px}
+.photo-up{margin-top:6px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.photo-up img{width:84px;height:84px;object-fit:cover;border:4px solid var(--cream);box-shadow:0 6px 18px #0005;transform:rotate(-3deg)}
+.polaroid{background:#fff;padding:12px 12px 36px;box-shadow:0 10px 28px #0004;transform:rotate(-1.5deg);max-width:340px;margin:8px auto 22px}.polaroid img{width:100%;display:block}
+.tools{margin-top:26px;display:flex;gap:12px;justify-content:center}
+@media print{body *{visibility:hidden}.letter,.letter *{visibility:visible}.letter{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;box-shadow:none;animation:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.tools{display:none}}
+</style></head><body>
+<canvas id="stars"></canvas>
+<nav><span class="logo" onclick="go('landing')">TIME<i>LOCK</i></span><div><a data-v="dash" onclick="go('dash')">Vault</a><a data-v="capsules" onclick="go('capsules')">Capsules</a><a data-v="create" onclick="go('create')">Seal</a></div></nav>
+<main id="app"></main><div class="overlay" id="seal"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const CATS=['Memories','Dreams','Goals','Letters to Future Self','Predictions'];
+const get=async u=>(await fetch(u)).json();
+const post=async(u,o)=>(await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(o)})).json();
+let S={caps:[],today:0,cat:'All',asc:true,q:''};
+const byId=id=>S.caps.find(c=>c.id==id);
+const days=n=>n+(n==1?' day':' days');
+const card=c=>`<article class="card cap ${c.status}" onclick="go('detail',${c.id})"><span class="tag">${esc(c.category)}</span><h3>${esc(c.title)}</h3><p class="meta">Sealed ${fmt(c.createdDay)}<br>Unlocks ${fmt(c.unlockDay)}${c.hasPhoto?'<br>Includes a photo':''}</p><div class="foot"><span class="badge">${c.status=='locked'?'Locked':'Unlocked'}</span><b>${c.status=='locked'?days(c.daysLeft):'Ready to open'}</b></div></article>`;
+const empty='<p class="quote" style="margin-top:30px">Nothing here yet. Some memories are meant for the future.</p>';
+
+const V={
+landing:()=>`<div class="center" style="padding-top:30px"><p class="eyebrow">A digital vault for your future self</p><h1>Your future<br>is <em>waiting.</em></h1><p class="quote" style="margin-top:20px">Some memories are meant for the future.</p><div class="env" style="margin-top:50px"><div class="flap"></div></div><p class="lead">Write letters, goals, dreams and predictions. Seal them away until a date you choose, and open them when the moment arrives.</p><button class="btn" onclick="go('create')">Create Your First Capsule</button></div>`,
+dash:async()=>{const n=(await get('/api/next')).capsule,L=S.caps.filter(c=>c.status=='locked').sort((a,b)=>a.unlockDay-b.unlockDay),U=S.caps.length-L.length,R=[...S.caps].sort((a,b)=>b.id-a.id).slice(0,3);
+return `<p class="eyebrow">Your vault</p><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Welcome back, <em>Time Traveller.</em></h1>
+<div class="stats"><div class="card stat"><b data-n="${S.caps.length}">0</b><span>Total capsules</span></div><div class="card stat"><b data-n="${L.length}">0</b><span>Locked</span></div><div class="card stat"><b data-n="${U}">0</b><span>Unlocked</span></div></div>
+<div class="card next">${n?`<div><p class="eyebrow">Next to unlock</p><h3 style="font-size:1.7rem;color:var(--peach)">${esc(n.title)}</h3><p class="quote">${fmt(n.unlockDay)}</p></div><div class="days" data-n="${n.daysLeft}">0</div>`:`<div><p class="eyebrow">Next to unlock</p><p class="quote">No sealed capsules yet.</p></div><button class="btn" onclick="go('create')">Seal a Memory</button>`}</div>
+<div class="sec"><h2>Recently <em>sealed</em></h2>${R.length?`<div class="grid">${R.map(card).join('')}</div>`:empty}</div>
+<div class="sec"><h2>Upcoming <em>timeline</em></h2><div class="line">${L.slice(0,5).map(c=>`<div><small>${fmt(c.unlockDay)} &middot; ${days(c.daysLeft)}</small><h3 style="color:var(--peach)">${esc(c.title)}</h3></div>`).join('')||'<p class="quote">Your timeline is empty.</p>'}</div></div>`},
+create:()=>{const t=new Date(Date.now()+864e5).toISOString().slice(0,10);return `<p class="eyebrow">A letter to your future self</p><h2 style="font-size:3rem">Seal a <em>Memory.</em></h2>
+<div class="paper"><input id="t" maxlength="100" placeholder="Give this capsule a title"><textarea id="m" maxlength="5000" placeholder="Dear future me,&#10;&#10;"></textarea></div>
+<label>Category</label><div class="chips" id="cc">${CATS.map((c,i)=>`<span class="chip ${i?'':'on'}">${c}</span>`).join('')}</div>
+<div class="row"><div><label>Created on</label><input disabled value="${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}"></div><div><label>Unlock on</label><input type="date" id="d" min="${t}" value="${t}"></div></div>
+<label>Attach a photo (optional)</label><div class="photo-up"><input type="file" id="pf" accept="image/*" style="max-width:300px"><img id="pp" alt="" style="display:none"></div>
+<p class="msg" id="e"></p><button class="btn" id="go" style="margin-top:10px">Seal This Capsule</button>`},
+capsules:()=>`<p class="eyebrow">Your collection</p><h2 style="font-size:3rem">My <em>Capsules</em></h2>
+<div class="search"><input id="q" placeholder="Search by ID (e.g. 3) or title" value="${esc(S.q)}"><button class="btn ghost" id="so">Sort: ${S.asc?'Earliest first':'Latest first'}</button></div>
+<div class="chips">${['All',...CATS].map(c=>`<span class="chip ${S.cat==c?'on':''}" data-c="${c}">${c}</span>`).join('')}</div><div id="list"></div>`,
+detail:id=>{const c=byId(id);if(!c)return empty;const L=c.status=='locked';return `<span class="back" onclick="go('capsules')">&larr; All capsules</span><div class="card" style="max-width:640px"><span class="tag">${esc(c.category)} &middot; Capsule #${c.id}</span><h2 style="color:var(--bg);margin:10px 0 18px">${esc(c.title)}</h2><p class="meta" style="font-size:.95rem">Sealed ${fmt(c.createdDay)}<br>Unlocks ${fmt(c.unlockDay)}<br>Status: <b>${L?'Locked':'Unlocked'}</b></p>
+<p class="quote" style="color:var(--mut);margin:22px 0">${L?`This memory is sealed. It will open in ${days(c.daysLeft)}.`:'The moment has arrived. Your message is waiting.'}</p>
+${L?'':`<button class="btn" onclick="go('reveal',${c.id})">Open this memory</button> `}<button class="btn ghost" style="color:var(--mut);border-color:var(--mut)" id="del">Delete</button></div>`},
+reveal:id=>{const c=byId(id);if(!c)return empty;if(c.status=='locked')return `<div class="center"><div class="env"><div class="flap"></div></div><h2>Still sealed.</h2><p class="quote">${days(c.daysLeft)} remain until ${fmt(c.unlockDay)}.</p></div>`;
+return `<div class="center"><p class="eyebrow">${esc(c.title)}</p><h1>The moment<br><em>has arrived.</em></h1><div class="env" id="env"><div class="flap"></div></div><button class="btn" id="ub">Unlock My Memory</button><div id="letter"></div></div>`}};
+
+const A={
+dash:()=>document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}),
+create:()=>{let cat=CATS[0],photo='';
+$('#pf').onchange=e=>{const f=e.target.files[0],pp=$('#pp');photo='';pp.style.display='none';if(!f)return;const im=new Image();
+im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.72);pp.src=photo;pp.style.display='block'};
+im.onerror=()=>{$('#e').textContent='That file is not a readable image.'};im.src=URL.createObjectURL(f)};document.querySelectorAll('#cc .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#cc .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');cat=ch.textContent});
+$('#go').onclick=async()=>{const [y,m,d]=$('#d').value.split('-');const r=await post('/api/create',{title:$('#t').value.trim(),message:$('#m').value.trim(),category:cat,day:+d,month:+m,year:+y,photo});
+if(!r.ok){$('#e').textContent=r.error;return}
+const o=$('#seal');o.innerHTML=`<div class="wax">T</div><h2 style="margin-top:34px">Sealed.</h2><p class="quote">Your memory is locked away until ${fmt(Date.UTC(+y,m-1,+d)/864e5)}.</p><button class="btn" style="margin-top:30px" onclick="$('#seal').classList.remove('show');go('capsules')">View my capsules</button>`;o.classList.add('show')}},
+capsules:()=>{const draw=async()=>{let L;if(/^\d+$/.test(S.q)){const r=await get('/api/search?id='+S.q);L=r.ok?[r.capsule]:[]}else L=S.caps.filter(c=>c.title.toLowerCase().includes(S.q.toLowerCase()));
+L=L.filter(c=>S.cat=='All'||c.category==S.cat).sort((a,b)=>S.asc?a.unlockDay-b.unlockDay:b.unlockDay-a.unlockDay);$('#list').innerHTML=L.length?`<div class="grid">${L.map(card).join('')}</div>`:empty};
+$('#q').oninput=e=>{S.q=e.target.value.trim();draw()};$('#so').onclick=()=>{S.asc=!S.asc;go('capsules')};document.querySelectorAll('.chips .chip').forEach(c=>c.onclick=()=>{S.cat=c.dataset.c;go('capsules')});draw()},
+detail:id=>{const b=$('#del');b&&(b.onclick=async()=>{if(confirm('Delete this capsule forever?')){await post('/api/delete',{id});go('capsules')}})},
+reveal:id=>{const b=$('#ub');b&&(b.onclick=async()=>{const r=await get('/api/open?id='+id);if(!r.ok){alert(r.error);return}b.remove();$('#env').classList.add('open');
+setTimeout(()=>{$('#letter').innerHTML=`<div class="letter"><div class="to">To my future self,</div><p>${esc(r.message)}</p>${r.photo?`<div class="polaroid"><img src="${esc(r.photo)}" alt="Memory photo"></div>`:''}<div class="sig"><span>Sealed ${fmt(r.capsule.createdDay)}</span><span>Opened ${fmt(r.capsule.unlockDay)}</span></div></div><div class="tools"><button class="btn ghost" onclick="window.print()">Print / Save as PDF</button></div>`;$('#letter').scrollIntoView({behavior:'smooth'})},1200)})}};
+
+async function go(v,arg){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));
+try{if(v!='landing'){const r=await get('/api/capsules');S.caps=r.capsules;S.today=r.today}}catch(e){app.innerHTML='<p class="quote">Cannot reach the TIMELOCK server. Is the C++ program running?</p>';return}
+app.innerHTML='<section class="view">'+await V[v](arg)+'</section>';A[v]&&A[v](arg);scrollTo(0,0)}
+
+// subtle twinkling stars
+const cv=$('#stars'),cx=cv.getContext('2d');let st=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;st=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.3,p:Math.random()*6}))}
+(function tick(t){cx.clearRect(0,0,cv.width,cv.height);st.forEach(s=>{cx.globalAlpha=.25+.35*Math.sin(t/1200+s.p);cx.fillStyle='#D6A77A';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});requestAnimationFrame(tick)})(0);
+addEventListener('resize',size);size();go('landing');
+</script></body></html>
