@@ -5,7 +5,7 @@
 A digital time capsule built in C++ with a hand-made **Min-Heap** and a web interface.
 
 <p align="center">
-  <img src="PASTE_YOUR_IMAGE_LINK_HERE" alt="TIMELOCK preview" width="800">
+  <img src="image.png" alt="TIMELOCK preview" width="800">
 </p>
 
 <!-- HOW TO ADD THE PREVIEW IMAGE:
