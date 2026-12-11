@@ -274,14 +274,3 @@ Heap-only test: `g++ test_heap.cpp minheap.cpp -o test_heap`
 ## Tech
 
 C++11 (no STL containers in the heap) · HTML, CSS, JavaScript · Playfair Display, Cormorant Garamond, Manrope
- 
-
-## Team Members
-
-**Project:** TIMELOCK – Your Digital Time Capsule
-
-| S. No. | Name | USN |
-|---|---|---|
-| 1 | Lakshita Dhoni | 1DS25AI052 |
-| 2 | Jozia Raees | 1DS25AI041 |
-| 3 | Aashlesha Singh Rajput | 1DS25AI002 |
